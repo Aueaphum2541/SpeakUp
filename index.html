@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f2ed">
+  <meta name="description" content="SpeakUp clinical speech and swallowing therapy companion.">
+  <title>SpeakUp Clinical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button class="brand" data-route="dashboard" aria-label="SpeakUp dashboard">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>SpeakUp</span>
+        <em>Clinical</em>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-route="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2v8.3a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg>
+          <span>Today</span>
+        </button>
+        <button class="nav-item" data-route="checkin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11 11 13 15.5 8.5M5 3h14v18H5zM8 3V1m8 2V1"/></svg>
+          <span>Clinical check-in</span>
+        </button>
+        <button class="nav-item" data-route="careplan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3zM8 10h8M8 14h8M8 18h5"/></svg>
+          <span>Care plan</span>
+        </button>
+        <button class="nav-item" data-route="therapy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 18.5V22"/></svg>
+          <span>Therapy</span>
+        </button>
+        <button class="nav-item" data-route="speechlab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3m4 6V8m4 13V3m4 15V7m4 8v-3"/></svg>
+          <span>Speech Lab</span>
+        </button>
+        <button class="nav-item" data-route="progress">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>
+          <span>Progress</span>
+        </button>
+        <button class="nav-item" data-route="team">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19.5v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 10.5a3 3 0 1 0 0-6M18 14.5a4 4 0 0 1 4 4v1"/></svg>
+          <span>Care team</span>
+          <span class="nav-badge" id="team-badge">1</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="safety-button" data-action="open-safety">
+          <span class="safety-icon">+</span>
+          <span><strong>Safety center</strong><small>Urgent symptoms and help</small></span>
+        </button>
+        <button class="profile-button" data-route="profile" aria-label="Open patient profile">
+          <span class="avatar avatar-sienna">AM</span>
+          <span class="profile-copy"><strong id="sidebar-name">Alex Morgan</strong><small>Patient record</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" aria-label="Open navigation">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="header-copy">
+          <p id="today-label">Care companion</p>
+          <h1 id="page-title">Good morning, Alex.</h1>
+        </div>
+        <div class="top-actions">
+          <span class="privacy-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5z"/></svg>
+            Local demo record
+          </span>
+          <button class="urgent-top-button" data-action="open-safety">Need help now?</button>
+          <button class="icon-button notification-button" data-route="team" aria-label="Care team notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            <i></i>
+          </button>
+          <button class="avatar avatar-sienna top-avatar" data-route="profile" aria-label="Open patient profile">AM</button>
+        </div>
+      </header>
+
+      <div id="app-view" tabindex="-1"></div>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" data-route="dashboard"><svg viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2v8.3a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg><span>Today</span></button>
+      <button data-route="checkin"><svg viewBox="0 0 24 24"><path d="M9 11 11 13 15.5 8.5M5 3h14v18H5z"/></svg><span>Check-in</span></button>
+      <button data-route="therapy"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5"/></svg><span>Therapy</span></button>
+      <button data-route="speechlab"><svg viewBox="0 0 24 24"><path d="M4 15v-3m4 6V8m4 13V3m4 15V7m4 8v-3"/></svg><span>Lab</span></button>
+      <button data-route="team"><svg viewBox="0 0 24 24"><path d="M16 19.5v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg><span>Team</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-layer" id="modal-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
